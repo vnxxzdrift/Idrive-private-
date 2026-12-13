@@ -160,7 +160,7 @@ async function sync(fullSync){
   status('');render()}catch(e){status('');toast('Sincronização: '+(e.message||e))}finally{syncing=false}}
 async function boot(){
  try{status('Conectando…');
-  const[tg,ss]=await Promise.all([import(U),import(U+'/sessions')]);Api=tg.Api;
+  const tg=await import(U),ss=tg.sessions;Api=tg.Api;
   const s=new ss.StringSession(cfg.session||'');cl=new tg.TelegramClient(s,+cfg.id,cfg.hash,{connectionRetries:5,useWSS:true,deviceModel:'Cloud Gallery'});
   if(cfg.session)await cl.connect();else{
    await cl.start({phoneNumber:()=>need(ask('Telefone com DDI (+55…)')),phoneCode:()=>need(ask('Código enviado pelo Telegram')),password:()=>need(ask('Senha da verificação em duas etapas','password')),onError:e=>{toast(String(e.message||e));return e.message=='Cancelado'}});
